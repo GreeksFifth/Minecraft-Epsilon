@@ -1204,7 +1204,10 @@ public abstract class Minecraft implements Runnable
 
                         if (Keyboard.isKeyDown(this.options.keyDrop.key)){
                             if (Keyboard.isKeyDown(this.options.keyModifier.key)){
-                                this.player.dropEntireStack();
+
+                                this.player.drop(this.player.inventory.getSelected());
+                                this.player.inventory.setItem(this.player.inventory.selected,null);
+
                             }
                             else {
                                 this.player.drop();
