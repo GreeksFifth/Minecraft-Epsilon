@@ -340,10 +340,6 @@ public abstract class EntityPlayer extends EntityMob
 
         this.awardStat(Stats.itemsDropped, 1);
     }
-
-    public void dropEntireStack() {
-        this.drop(this.inventory.removeItem(this.inventory.selected, this.inventory.getItem(this.inventory.selected).count), false);
-    }
     
     protected void reallyDrop(final EntityItem itemEntity) {
         this.level.addEntity(itemEntity);
