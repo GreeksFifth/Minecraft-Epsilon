@@ -11,7 +11,7 @@ public class ChatScreen extends Screen
 {
     protected String message = "";
     private int frame = 0;
-    private static final String allowedChars = SharedConstants.acceptableLetters;
+    public static final String ChatAllowedChars = SharedConstants.acceptableLetters;
     
     @Override
     public void init() {
@@ -45,7 +45,7 @@ public class ChatScreen extends Screen
             return;
         }
         if (eventKey == Keyboard.KEY_BACK && this.message.length() > 0) this.message = this.message.substring(0, this.message.length() - 1);
-        if (ChatScreen.allowedChars.indexOf(eventCharacter) >= 0 && this.message.length() < SharedConstants.maxChatLength) {
+        if (ChatScreen.ChatAllowedChars.indexOf(eventCharacter) >= 0 && this.message.length() < SharedConstants.maxChatLength) {
             this.message += eventCharacter;
         }
     }

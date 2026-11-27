@@ -1,4 +1,4 @@
-
+f
 gui.done=Done
 gui.cancel=Cancel
 gui.toMenu=Back to title screen
@@ -7,9 +7,12 @@ gui.down=Down
 gui.yes=Yes
 gui.no=No
 
+menu.play=Play
 menu.singleplayer=Singleplayer
 menu.multiplayer=Multiplayer
-menu.mods=Mods and Texture Packs
+menu.managecontent=Manage Content
+menu.mods=Mods
+menu.assetpacks=Asset Packs
 menu.options=Options...
 menu.quit=Quit Game
 
