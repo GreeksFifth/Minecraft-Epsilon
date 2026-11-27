@@ -30,8 +30,11 @@ public class TitleScreen extends Screen
     private static final Random random = new Random();
     private float vo = 0.0f;
     private String splash = "missingno";
-    private Button multiplayerButton;
-    
+    private int BUTTON_PLAY = 0;
+    private int BUTTON_MANAGECONTENT = 1;
+    private int BUTTON_OPTIONS = 2;
+    private int BUTTON_QUIT = 3;
+
     public TitleScreen() {
         try {
             final ArrayList<String> splashes = new ArrayList<>();
@@ -83,25 +86,19 @@ public class TitleScreen extends Screen
         final int spacing = 24;
         final int topPos = this.height / 4 + spacing * 2;
 
-        this.buttons.add(new Button(1, this.width / 2 - 100, topPos, language.getElement("menu.singleplayer")));
-        this.buttons.add(this.multiplayerButton = new Button(2, this.width / 2 - 100, topPos + spacing, language.getElement("menu.multiplayer")));
-        this.buttons.add(new Button(3, this.width / 2 - 100, topPos + spacing * 2, language.getElement("menu.mods")));
+        this.buttons.add(new Button(BUTTON_PLAY, this.width / 2 - 100, topPos, language.getElement("menu.play")));
+        this.buttons.add(new Button(BUTTON_MANAGECONTENT, this.width / 2 - 100, topPos + spacing, language.getElement("menu.managecontent")));
+        this.buttons.add(new Button(BUTTON_OPTIONS, this.width / 2 - 100, topPos + spacing * 2, language.getElement("menu.options")));
+        this.buttons.add(new Button(BUTTON_QUIT, this.width / 2 - 100, topPos + spacing * 3, language.getElement("menu.quit")));
 
-        this.buttons.add(new Button(0, this.width / 2 - 100, topPos + spacing * 3 + 12, 98, 20, language.getElement("menu.options")));
-        this.buttons.add(new Button(4, this.width / 2 + 2, topPos + spacing * 3 + 12, 98, 20, language.getElement("menu.quit")));
-
-        if (this.minecraft.user == null) {
-            this.multiplayerButton.active = false;
-        }
     }
     
     @Override
     protected void buttonClicked(final Button button) {
-        if (button.id == 0) this.minecraft.setScreen(new OptionsScreen(this, this.minecraft.options));
-        if (button.id == 1) this.minecraft.setScreen(new SelectWorldScreen(this));
-        if (button.id == 2) this.minecraft.setScreen(new JoinMultiplayerScreen(this));
-        if (button.id == 3) this.minecraft.setScreen(new TexturePackSelectScreen(this));
-        if (button.id == 4) this.minecraft.stop();
+        if (button.id == BUTTON_PLAY) this.minecraft.setScreen(new SelectWorldScreen(this));
+        if (button.id == BUTTON_MANAGECONTENT) this.minecraft.setScreen(new TexturePackSelectScreen(this));
+        if (button.id == BUTTON_OPTIONS) this.minecraft.setScreen(new OptionsScreen(this, this.minecraft.options));
+        if (button.id == BUTTON_QUIT) this.minecraft.stop();
     }
     
     @Override

@@ -7,6 +7,7 @@ package net.minecraft.client;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.Options.Option;
 import net.minecraft.client.gamemode.SurvivalMode;
+import net.minecraft.client.gui.*;
 import net.minecraft.client.multiplayer.MultiplayerLocalPlayer;
 import net.minecraft.client.multiplayer.ClientConnection;
 
@@ -18,9 +19,7 @@ import net.minecraft.world.level.PortalForcer;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.dimension.Dimension;
 import net.minecraft.world.level.chunk.ChunkSource;
-import net.minecraft.client.gui.ChatScreen;
 import net.minecraft.client.gui.inventory.InventoryScreen;
-import net.minecraft.client.gui.InBedChatScreen;
 import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.*;
 import org.lwjgl.sdl.SDLEvents;
@@ -32,18 +31,12 @@ import net.minecraft.world.level.chunk.ChunkCache;
 import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.entity.player.EntityPlayer;
 import net.minecraft.client.gamemode.CreativeMode;
-import net.minecraft.client.gui.PauseScreen;
-import net.minecraft.client.gui.OutOfMemoryScreen;
 import net.minecraft.client.renderer.Chunk;
 import net.minecraft.client.renderer.TileRenderer;
 import net.minecraft.world.level.storage.LevelStorageException;
-import net.minecraft.client.gui.LevelConflictScreen;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.client.gui.DeathScreen;
-import net.minecraft.client.gui.ErrorScreen;
 import net.minecraft.client.renderer.Tesselator;
-import net.minecraft.client.gui.ScreenSizeCalculator;
 import net.minecraft.client.title.TitleScreen;
 import net.minecraft.client.multiplayer.ConnectScreen;
 import net.minecraft.client.renderer.ptexture.FireTexture;
@@ -74,11 +67,8 @@ import net.minecraft.client.skins.TexturePackRepository;
 import net.minecraft.client.sound.SoundEngine;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.client.model.ModelHumanoid;
-import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.achievement.AchievementPopup;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.client.gui.Screen;
-import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.Textures;
 
 import java.io.FileOutputStream;
@@ -1212,12 +1202,20 @@ public abstract class Minecraft implements Runnable
                             this.setScreen(new InventoryScreen(this.player));
                         }
 
-                        if (Keyboard.getEventKey() == this.options.keyDrop.key) {
-                            this.player.drop();
+                        if (Keyboard.isKeyDown(this.options.keyDrop.key)){
+                            if (Keyboard.isKeyDown(this.options.keyModifier.key)){
+                                this.player.dropEntireStack();
+                            }
+                            else {
+                                this.player.drop();
+                            }
                         }
 
                         if (this.isClientSide() && Keyboard.getEventKey() == this.options.keyChat.key) {
                             this.setScreen(new ChatScreen());
+                        }
+                        if (Keyboard.getEventKey() == this.options.keyConsole.key){
+                            this.setScreen(new ConsoleScreen());
                         }
                     }
 

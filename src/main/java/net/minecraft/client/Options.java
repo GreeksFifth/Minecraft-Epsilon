@@ -43,6 +43,8 @@ public class Options
     public KeyMapping keyFog = new KeyMapping("key.fog", Keyboard.KEY_F);
     public KeyMapping keySneak = new KeyMapping("key.sneak", Keyboard.KEY_LSHIFT);
     public KeyMapping keyDebug = new KeyMapping("key.debug", Keyboard.KEY_V);
+    public KeyMapping keyConsole = new KeyMapping("key.console",Keyboard.KEY_GRAVE);
+    public KeyMapping keyModifier = new KeyMapping("key.modifier",Keyboard.KEY_LCONTROL);
     public KeyMapping[] keyMappings = new KeyMapping[] {
             this.keyUp,
             this.keyLeft,
@@ -54,7 +56,9 @@ public class Options
             this.keyBuild,
             this.keyChat,
             this.keyFog,
-            this.keyDebug
+            this.keyDebug,
+            this.keyConsole,
+            this.keyModifier
     };;
     protected Minecraft minecraft;
     private File optionsFile;
