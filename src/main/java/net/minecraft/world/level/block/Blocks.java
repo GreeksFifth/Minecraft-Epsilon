@@ -11,7 +11,7 @@ public class Blocks {
             .setExplodeable(10.0f)
             .setSoundType(Block.SOUND_STONE)
             .setDescriptionId("stone");
-    public static final Block button = new BlockButton(77, stone.tex)
+    public static final Block button = new BlockButton(77, stone.tex,20)
             .setDestroyTime(0.5f)
             .setSoundType(Block.SOUND_STONE)
             .setDescriptionId("button")
@@ -482,6 +482,14 @@ public class Blocks {
             .setDescriptionId("trapdoor")
             .setNotCollectStatistics()
             .sendTileData();
+
+    //Epsilon's new blocks
+    public static final Block buttonIron = new BlockButton(97,ironBlock.tex,1)
+            .setDestroyTime(0.5f)
+            .setSoundType(Block.SOUND_METAL)
+            .setDescriptionId("buttonIron")
+            .sendTileData();
+
 
     static {
         Item.items[Blocks.wool.id] = new ItemBlockCloth(Blocks.wool.id - Block.TILE_NUM_COUNT).setDescriptionId("cloth");

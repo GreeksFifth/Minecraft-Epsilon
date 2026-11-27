@@ -582,3 +582,8 @@ item.leaves.name=Leaves
 item.leaves.desc=
 item.shears.name=Shears
 item.shears.desc=
+
+
+##Epsilon
+tile.buttonIron.name=Iron Button
+tile.buttonIron.desc=HyperSpeed

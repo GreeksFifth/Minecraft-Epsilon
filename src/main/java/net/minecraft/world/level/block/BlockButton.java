@@ -15,8 +15,10 @@ import net.minecraft.world.level.material.Material;
 
 public class BlockButton extends Block
 {
-    protected BlockButton(final int id, final int tex) {
+    private final int delay;
+    protected BlockButton(final int id, final int tex, final int tickDelay) {
         super(id, tex, Material.decoration);
+        this.delay = tickDelay;
         this.setTicking(true);
     }
     
@@ -27,7 +29,7 @@ public class BlockButton extends Block
     
     @Override
     public int getTickDelay() {
-        return 20;
+        return this.delay;
     }
     
     @Override
